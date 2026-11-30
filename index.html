@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerolen & Renato — Convite de Casamento | De todos os caminhos que andei...</title>
+  <meta name="description" content="Convite de casamento de Kerolen e Renato. De todos os caminhos que andei, o melhor foi o que me trouxe até você." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- =====================================================================
+       CONFIGURAÇÃO RÁPIDA DO CASAMENTO (EDITE AQUI ANTES DE SUBIR NO GITHUB)
+       ===================================================================== -->
+  <script>
+    const WEDDING_CONFIG = {
+      brideName: "Kerolen",
+      groomName: "Renato",
+      monogram: "K & R",
+      slogan: "De todos os caminhos que andei, o melhor foi o que me trouxe até você.",
+      // Data no formato ISO (Ano-Mês-DiaTHora:Minuto:Segundo) para o contador e calendário
+      eventDateISO: "2027-05-15T16:00:00-03:00",
+      eventEndISO: "2027-05-15T23:30:00-03:00",
+      dateDisplay: "15 de Maio de 2027",
+      dayOfWeek: "Sábado",
+      ceremonyTime: "16h00",
+      receptionTime: "18h00",
+      venueName: "Espaço Jardim das Araucárias",
+      venueAddress: "Estrada da Serra, Km 4,5 — Monte Verde, MG",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Monte+Verde+MG",
+      wazeUrl: "https://waze.com/ul?q=Monte%20Verde%20MG",
+      pixKey: "kerolen.renato.casamento@pix.com.br",
+      pixReceiver: "Kerolen & Renato",
+      pixCity: "Monte Verde - MG"
+    };
+
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            wedding: {
+              ivory: '#FAF8F5',
+              cream: '#F3EFEA',
+              sand: '#E8E1D7',
+              olive: '#4A5D4E',
+              oliveDark: '#36463A',
+              gold: '#B88A5A',
+              goldLight: '#D6B38C',
+              charcoal: '#2C2B29',
+              muted: '#6E6B65'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2C2B29;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil de papel algodão */
+    .paper-texture {
+      background-image: radial-gradient(rgba(184, 138, 90, 0.08) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Animação suave de revelação ao rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Flutuação delicada nos ornamentos botânicos */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+      50% { transform: rotate(1.5deg) translateY(-4px); }
+    }
+    .animate-sway {
+      animation: gentleSway 7s ease-in-out infinite;
+    }
+
+    /* Scrollbar refinada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6B38C;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4A5D4E;
+    }
+  </style>
+</head>
+<body class="paper-texture antialiased selection:bg-wedding-olive selection:text-white">
+
+  <!-- ==================== NAVEGAÇÃO SUPERIOR FIXA ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-wedding-ivory/85 backdrop-blur-md border-b border-wedding-sand/80 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+      <!-- Monograma -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full border border-wedding-gold/60 bg-wedding-cream flex items-center justify-center font-serif italic font-semibold text-base text-wedding-olive group-hover:bg-wedding-olive group-hover:text-white transition-colors">
+          K&amp;R
+        </span>
+        <span class="font-serif text-lg tracking-wide text-wedding-charcoal hidden sm:inline">
+          Kerolen <span class="italic text-wedding-gold">&amp;</span> Renato
+        </span>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em] font-medium text-wedding-muted">
+        <a href="#historia" class="hover:text-wedding-olive transition-colors">Nossa História</a>
+        <a href="#grande-dia" class="hover:text-wedding-olive transition-colors">O Grande Dia</a>
+        <a href="#traje" class="hover:text-wedding-olive transition-colors">Traje</a>
+        <a href="#presentes" class="hover:text-wedding-olive transition-colors">Presentes</a>
+        <a href="#recados" class="hover:text-wedding-olive transition-colors">Mural</a>
+      </nav>
+
+      <!-- Ações -->
+      <div class="flex items-center gap-2.5">
+        <a href="#rsvp" class="px-4 py-2.5 rounded-full bg-wedding-olive text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-wedding-oliveDark transition-all shadow-sm">
+          Confirmar Presença
+        </a>
+        <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-full border border-wedding-sand text-wedding-charcoal hover:bg-wedding-cream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-wedding-ivory border-b border-wedding-sand px-5 py-4 space-y-2.5 text-center">
+      <a href="#historia" class="block py-2 text-xs uppercase tracking-[0.16em] text-wedding-charcoal hover:text-wedding-olive">Nossa História</a>
+      <a href="#grande-dia" class="block py-2 text-xs uppercase tracking-[0.16em] text-wedding-charcoal hover:text-wedding-olive">O Grande Dia &amp; Local</a>
+      <a href="#traje" class="block py-2 text-xs uppercase tracking-[0.16em] text-wedding-charcoal hover:text-wedding-olive">Código de Traje</a>
+      <a href="#presentes" class="block py-2 text-xs uppercase tracking-[0.16em] text-wedding-charcoal hover:text-wedding-olive">Lista de Presentes</a>
+      <a href="#recados" class="block py-2 text-xs uppercase tracking-[0.16em] text-wedding-charcoal hover:text-wedding-olive">Mural de Recados</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+    <!-- Ornamento Botânico Superior Esquerdo -->
+    <svg class="pointer-events-none absolute -top-6 -left-10 w-56 sm:w-72 text-wedding-olive/15 animate-sway" viewBox="0 0 240 240" fill="none">
+      <path d="M20 210C55 150 95 95 195 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M72 142C52 128 45 108 52 92C68 98 78 118 72 142Z" fill="currentColor"/>
+      <path d="M108 106C125 90 148 88 162 96C152 112 130 116 108 106Z" fill="currentColor"/>
+      <path d="M138 76C122 58 120 38 128 24C144 32 148 54 138 76Z" fill="currentColor"/>
+      <path d="M48 175C68 164 88 166 100 176C88 188 66 188 48 175Z" fill="currentColor"/>
+    </svg>
+
+    <!-- Ornamento Botânico Inferior Direito -->
+    <svg class="pointer-events-none absolute -bottom-8 -right-10 w-56 sm:w-72 text-wedding-gold/20 animate-sway" viewBox="0 0 240 240" fill="none">
+      <path d="M220 30C185 90 145 145 45 210" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M168 98C188 112 195 132 188 148C172 142 162 122 168 98Z" fill="currentColor"/>
+      <path d="M132 134C115 150 92 152 78 144C88 128 110 124 132 134Z" fill="currentColor"/>
+      <path d="M102 164C118 182 120 202 112 216C96 208 92 186 102 164Z" fill="currentColor"/>
+    </svg>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+      <!-- Brasão / Monograma K & R -->
+      <div class="inline-flex flex-col items-center mb-6">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-wedding-gold/50 bg-wedding-ivory/90 shadow-sm flex items-center justify-center relative">
+          <div class="absolute inset-1.5 rounded-full border border-dashed border-wedding-olive/35"></div>
+          <span class="font-serif italic text-3xl sm:text-4xl text-wedding-olive tracking-wider">K <span class="text-wedding-gold text-2xl">&amp;</span> R</span>
+        </div>
+        <span class="mt-4 text-[11px] uppercase tracking-[0.28em] text-wedding-gold font-semibold">
+          Com a bênção de Deus e de seus pais
+        </span>
+      </div>
+
+      <!-- Nomes dos Noivos -->
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal text-wedding-charcoal tracking-tight leading-none">
+        Kerolen <span class="italic font-light text-wedding-gold">&amp;</span> Renato
+      </h1>
+
+      <!-- Divisor Ornamental -->
+      <div class="flex items-center justify-center gap-3 my-7">
+        <span class="h-px w-14 sm:w-24 bg-wedding-gold/40"></span>
+        <svg class="w-5 h-5 text-wedding-olive" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="h-px w-14 sm:w-24 bg-wedding-gold/40"></span>
+      </div>
+
+      <!-- SLOGAN PRINCIPAL EM DESTAQUE -->
+      <blockquote class="max-w-2xl mx-auto px-2">
+        <p class="font-serif italic text-2xl sm:text-3xl md:text-4xl text-wedding-oliveDark leading-snug">
+          “De todos os caminhos que andei, o melhor foi o que me trouxe até você.”
+        </p>
+      </blockquote>
+
+      <p class="mt-6 text-sm sm:text-base text-wedding-muted max-w-xl mx-auto leading-relaxed">
+        Têm a alegria de convidar você e sua família para celebrarem juntos a união do nosso amor.
+      </p>
+
+      <!-- Cartão de Data e Local -->
+      <div class="mt-9 inline-flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 px-7 py-5 rounded-3xl bg-white/80 backdrop-blur-sm border border-wedding-sand shadow-sm">
+        <div class="text-center sm:text-left">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-wedding-gold font-semibold">Quando</p>
+          <p id="hero-date-text" class="font-serif text-xl sm:text-2xl font-semibold text-wedding-charcoal mt-0.5">
+            Sábado, 15 de Maio de 2027 • 16h00
+          </p>
+        </div>
+        <div class="hidden sm:block w-px h-10 bg-wedding-sand"></div>
+        <div class="text-center sm:text-left">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-wedding-gold font-semibold">Onde</p>
+          <p id="hero-venue-text" class="font-serif text-xl sm:text-2xl font-semibold text-wedding-charcoal mt-0.5">
+            Espaço Jardim das Araucárias • Monte Verde, MG
+          </p>
+        </div>
+      </div>
+
+      <!-- Contador Regressivo em Tempo Real -->
+      <div class="mt-10">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-wedding-muted mb-4">Contagem regressiva para o nosso "Sim"</p>
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+          <div class="rounded-2xl bg-wedding-cream border border-wedding-sand py-3.5 px-2">
+            <span id="cd-days" class="block font-serif text-3xl sm:text-4xl font-semibold text-wedding-olive">000</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-wedding-muted">Dias</span>
+          </div>
+          <div class="rounded-2xl bg-wedding-cream border border-wedding-sand py-3.5 px-2">
+            <span id="cd-hours" class="block font-serif text-3xl sm:text-4xl font-semibold text-wedding-olive">00</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-wedding-muted">Horas</span>
+          </div>
+          <div class="rounded-2xl bg-wedding-cream border border-wedding-sand py-3.5 px-2">
+            <span id="cd-minutes" class="block font-serif text-3xl sm:text-4xl font-semibold text-wedding-olive">00</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-wedding-muted">Minutos</span>
+          </div>
+          <div class="rounded-2xl bg-wedding-cream border border-wedding-sand py-3.5 px-2">
+            <span id="cd-seconds" class="block font-serif text-3xl sm:text-4xl font-semibold text-wedding-gold">00</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-wedding-muted">Segundos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões de Ação Principal -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#rsvp" class="w-full sm:w-auto px-8 py-4 rounded-full bg-wedding-olive text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-wedding-oliveDark transition-all shadow-md">
+          Confirmar Minha Presença
+        </a>
+        <button id="download-ics-btn" type="button" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white border border-wedding-gold/60 text-wedding-charcoal text-xs uppercase tracking-[0.16em] font-medium hover:bg-wedding-cream transition-all flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 text-wedding-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Salvar na Agenda (.ics)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NOSSA HISTÓRIA ==================== -->
+  <section id="historia" class="py-20 sm:py-28 bg-wedding-cream/70 border-y border-wedding-sand/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-wedding-gold font-semibold">Capítulo por Capítulo</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-wedding-charcoal mt-2">Nossa História</h2>
+        <p class="font-serif italic text-xl text-wedding-olive mt-3">
+          “De todos os caminhos que andei, o melhor foi o que me trouxe até você.”
+        </p>
+      </div>
+
+      <!-- Linha do Tempo Romântica (3 Marcos) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <!-- Marco 1 -->
+        <article class="rounded-3xl bg-wedding-ivory border border-wedding-sand p-7 sm:p-8 text-center shadow-sm hover:border-wedding-gold/60 transition-colors">
+          <div class="w-12 h-12 rounded-full bg-wedding-cream border border-wedding-gold/40 text-wedding-gold flex items-center justify-center mx-auto mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-wedding-gold font-semibold">O Primeiro Encontro</span>
+          <h3 class="font-serif text-2xl font-semibold text-wedding-charcoal mt-1.5 mb-3">Quando os Caminhos se Cruzaram</h3>
+          <p class="text-sm text-wedding-muted leading-relaxed">
+            Entre conversas despretensiosas e risadas que pareciam já conhecidas de outras vidas, descobrimos que o tempo passa diferente quando estamos lado a lado.
+          </p>
+        </article>
+
+        <!-- Marco 2 -->
+        <article class="rounded-3xl bg-wedding-ivory border border-wedding-sand p-7 sm:p-8 text-center shadow-sm hover:border-wedding-gold/60 transition-colors">
+          <div class="w-12 h-12 rounded-full bg-wedding-cream border border-wedding-gold/40 text-wedding-olive flex items-center justify-center mx-auto mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-wedding-gold font-semibold">A Cumplicidade</span>
+          <h3 class="font-serif text-2xl font-semibold text-wedding-charcoal mt-1.5 mb-3">Construindo o Nosso Lar</h3>
+          <p class="text-sm text-wedding-muted leading-relaxed">
+            Em cada viagem, café da manhã de domingo e plano compartilhado, entendemos que amar é escolher caminhar na mesma direção todos os dias.
+          </p>
+        </article>
+
+        <!-- Marco 3 -->
+        <article class="rounded-3xl bg-wedding-ivory border border-wedding-sand p-7 sm:p-8 text-center shadow-sm hover:border-wedding-gold/60 transition-colors">
+          <div class="w-12 h-12 rounded-full bg-wedding-olive text-white flex items-center justify-center mx-auto mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-wedding-gold font-semibold">O Pedido &amp; O Altar</span>
+          <h3 class="font-serif text-2xl font-semibold text-wedding-charcoal mt-1.5 mb-3">O Nosso “Para Sempre”</h3>
+          <p class="text-sm text-wedding-muted leading-relaxed">
+            Com o coração transbordando gratidão, chegou o momento de dizer “sim” diante das pessoas que mais amamos e iniciar o capítulo mais bonito da nossa história.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DETALHES DO GRANDE DIA ==================== -->
+  <section id="grande-dia" class="py-20 sm:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-wedding-gold font-semibold">Programação &amp; Local</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-wedding-charcoal mt-2">O Grande Dia</h2>
+        <p class="text-sm sm:text-base text-wedding-muted mt-3">
+          Preparamos cada detalhe com carinho para receber vocês. Pedimos pontualidade para não perderem a entrada dos noivos.
+        </p>
+      </div>
+
+      <!-- Cards de Cerimônia e Recepção -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Card Cerimônia -->
+        <div class="rounded-3xl bg-white border border-wedding-sand p-8 sm:p-9 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-wedding-olive/10 text-wedding-olive text-xs font-semibold uppercase tracking-wider">
+                Etapa 01 • Cerimônia
+              </span>
+              <span class="font-serif text-2xl font-semibold text-wedding-gold">16h00</span>
+            </div>
+            <h3 class="font-serif text-3xl text-wedding-charcoal mb-3">Cerimônia ao Ar Livre</h3>
+            <p class="text-sm text-wedding-muted leading-relaxed mb-6">
+              Sob o céu da serra e cercados pela natureza, trocaremos nossos votos e alianças. Chegue com 20 minutos de antecedência para se acomodar confortavelmente.
+            </p>
+          </div>
+          <div class="pt-5 border-t border-wedding-sand/80 text-xs text-wedding-muted space-y-1">
+            <p class="font-semibold text-wedding-charcoal" id="ceremony-venue-name">Espaço Jardim das Araucárias</p>
+            <p id="ceremony-venue-address">Estrada da Serra, Km 4,5 — Monte Verde, MG</p>
+          </div>
+        </div>
+
+        <!-- Card Recepção -->
+        <div class="rounded-3xl bg-white border border-wedding-sand p-8 sm:p-9 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-wedding-gold/15 text-wedding-gold text-xs font-semibold uppercase tracking-wider">
+                Etapa 02 • Celebração
+              </span>
+              <span class="font-serif text-2xl font-semibold text-wedding-olive">18h00</span>
+            </div>
+            <h3 class="font-serif text-3xl text-wedding-charcoal mb-3">Jantar &amp; Festa</h3>
+            <p class="text-sm text-wedding-muted leading-relaxed mb-6">
+              Logo após a cerimônia, no mesmo local, brindaremos juntos com jantar especial, música ao vivo, pista de dança e muitas memórias inesquecíveis.
+            </p>
+          </div>
+          <div class="pt-5 border-t border-wedding-sand/80 text-xs text-wedding-muted space-y-1">
+            <p class="font-semibold text-wedding-charcoal">Salão Principal • Jardim das Araucárias</p>
+            <p>Estacionamento gratuito com manobrista no local</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Localização com Links Diretos para Mapas -->
+      <div class="mt-8 rounded-3xl bg-wedding-olive text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left space-y-1">
+          <span class="text-[11px] uppercase tracking-[0.22em] text-wedding-goldLight font-semibold">Como Chegar</span>
+          <h4 class="font-serif text-2xl sm:text-3xl">Espaço Jardim das Araucárias — Monte Verde, MG</h4>
+          <p class="text-xs sm:text-sm text-white/80">Estrada da Serra, Km 4,5 • Acesso asfaltado e sinalizado</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+          <a id="maps-link" href="https://www.google.com/maps/search/?api=1&query=Monte+Verde+MG" target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white text-wedding-oliveDark text-xs uppercase tracking-[0.15em] font-semibold hover:bg-wedding-cream transition-colors text-center">
+            Abrir no Google Maps
+          </a>
+          <a id="waze-link" href="https://waze.com/ul?q=Monte%20Verde%20MG" target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-full border border-white/40 text-white text-xs uppercase tracking-[0.15em] font-medium hover:bg-white/10 transition-colors text-center">
+            Abrir no Waze
+          </a>
+        </div>
+      </div>
+
+      <!-- Código de Traje (Dress Code) -->
+      <div id="traje" class="mt-10 rounded-3xl bg-wedding-cream border border-wedding-sand p-7 sm:p-9">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-2">
+            <span class="text-[11px] uppercase tracking-[0.22em] text-wedding-gold font-semibold">Dress Code</span>
+            <h3 class="font-serif text-3xl text-wedding-charcoal">Passeio Completo / Esporte Fino</h3>
+            <p class="text-sm text-wedding-muted leading-relaxed">
+              Como a cerimônia será em meio à natureza e ao entardecer na serra, recomendamos tecidos fluidos, saltos confortáveis (bloco ou anabela) e um agasalho elegante para a noite.
+            </p>
+            <p class="text-xs text-wedding-olive font-medium pt-1">
+              * Gentilmente reservamos os tons de branco, off-white e marfim exclusivamente para a noiva.
+            </p>
+          </div>
+          <div class="md:col-span-5">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-wedding-muted mb-3 text-center md:text-left">Paleta Inspiração para Convidados</p>
+            <div class="grid grid-cols-4 gap-3 text-center">
+              <div>
+                <div class="w-12 h-12 rounded-full mx-auto bg-[#5B705E] border border-black/10 shadow-inner"></div>
+                <span class="block text-[10px] text-wedding-muted mt-1.5">Sálvia</span>
+              </div>
+              <div>
+                <div class="w-12 h-12 rounded-full mx-auto bg-[#C89666] border border-black/10 shadow-inner"></div>
+                <span class="block text-[10px] text-wedding-muted mt-1.5">Terracota</span>
+              </div>
+              <div>
+                <div class="w-12 h-12 rounded-full mx-auto bg-[#8FA8B8] border border-black/10 shadow-inner"></div>
+                <span class="block text-[10px] text-wedding-muted mt-1.5">Azul Serra</span>
+              </div>
+              <div>
+                <div class="w-12 h-12 rounded-full mx-auto bg-[#D8A7A0] border border-black/10 shadow-inner"></div>
+                <span class="block text-[10px] text-wedding-muted mt-1.5">Rosé Antigo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONFIRMAÇÃO DE PRESENÇA (RSVP) ==================== -->
+  <section id="rsvp" class="py-20 sm:py-28 bg-wedding-cream/80 border-y border-wedding-sand">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-12">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-wedding-gold font-semibold">RSVP</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-wedding-charcoal mt-2">Confirme sua Presença</h2>
+        <p class="text-sm sm:text-base text-wedding-muted mt-3 max-w-lg mx-auto">
+          Sua presença é o nosso maior presente. Por favor, confirme até <strong class="text-wedding-charcoal">15 de Abril de 2027</strong> para organizarmos tudo com perfeição.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-white border border-wedding-sand p-6 sm:p-10 shadow-sm">
+        <form id="rsvp-form" class="space-y-6" novalidate>
+          <!-- Escolha de Presença -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.16em] text-wedding-muted font-semibold mb-3">Você poderá comparecer? *</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="Sim, estarei lá com alegria!" checked class="peer sr-only" />
+                <div class="p-4 rounded-2xl border border-wedding-sand bg-wedding-ivory/60 peer-checked:border-wedding-olive peer-checked:bg-wedding-olive/10 text-center transition-all">
+                  <span class="block font-serif text-xl font-semibold text-wedding-charcoal">Sim, com certeza!</span>
+                  <span class="text-xs text-wedding-muted">Celebrarei esse dia com vocês</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="Infelizmente não poderei comparecer" class="peer sr-only" />
+                <div class="p-4 rounded-2xl border border-wedding-sand bg-wedding-ivory/60 peer-checked:border-wedding-gold peer-checked:bg-wedding-gold/10 text-center transition-all">
+                  <span class="block font-serif text-xl font-semibold text-wedding-charcoal">Não poderei ir</span>
+                  <span class="text-xs text-wedding-muted">Enviarei meu carinho à distância</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Nome e WhatsApp -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="guest-name" class="block text-xs uppercase tracking-[0.14em] text-wedding-muted font-semibold mb-2">Seu Nome Completo *</label>
+              <input type="text" id="guest-name" required placeholder="Ex: Camila Andrade"
+                class="w-full px-4 py-3.5 rounded-xl bg-wedding-ivory border border-wedding-sand text-wedding-charcoal placeholder-wedding-muted/60 focus:outline-none focus:border-wedding-olive transition-colors" />
+            </div>
+            <div>
+              <label for="guest-phone" class="block text-xs uppercase tracking-[0.14em] text-wedding-muted font-semibold mb-2">Telefone / WhatsApp *</label>
+              <input type="tel" id="guest-phone" required placeholder="(11) 99999-9999"
+                class="w-full px-4 py-3.5 rounded-xl bg-wedding-ivory border border-wedding-sand text-wedding-charcoal placeholder-wedding-muted/60 focus:outline-none focus:border-wedding-olive transition-colors" />
+            </div>
+          </div>
+
+          <!-- Acompanhantes -->
+          <div id="companions-wrapper" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="guest-adults" class="block text-xs uppercase tracking-[0.14em] text-wedding-muted font-semibold mb-2">Total de Adultos (incluindo você)</label>
+              <select id="guest-adults" class="w-full px-4 py-3.5 rounded-xl bg-wedding-ivory border border-wedding-sand text-wedding-charcoal focus:outline-none focus:border-wedding-olive">
+                <option value="1">1 adulto (somente eu)</option>
+                <option value="2" selected>2 adultos (eu + 1 acompanhante)</option>
+                <option value="3">3 adultos</option>
+                <option value="4">4 adultos</option>
+              </select>
+            </div>
+            <div>
+              <label for="guest-children" class="block text-xs uppercase tracking-[0.14em] text-wedding-muted font-semibold mb-2">Crianças (até 10 anos)</label>
+              <select id="guest-children" class="w-full px-4 py-3.5 rounded-xl bg-wedding-ivory border border-wedding-sand text-wedding-charcoal focus:outline-none focus:border-wedding-olive">
+                <option value="0" selected>Nenhuma criança</option>
+                <option value="1">1 criança</option>
+                <option value="2">2 crianças</option>
+                <option value="3">3 crianças</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Restrições Alimentares -->
+          <div>
+            <label for="guest-diet" class="block text-xs uppercase tracking-[0.14em] text-wedding-muted font-semibold mb-2">Alguma restrição alimentar? (Opcional)</label>
+            <input type="text" id="guest-diet" placeholder="Ex: Vegetariano, intolerância à lactose, alergia..."
+              class="w-full px-4 py-3.5 rounded-xl bg-wedding-ivory border border-wedding-sand text-wedding-charcoal placeholder-wedding-muted/60 focus:outline-none focus:border-wedding-olive transition-colors" />
+          </div>
+
+          <!-- Recado para Kerolen & Renato -->
+          <div>
+            <label for="guest-message" class="block text-xs uppercase tracking-[0.14em] text-wedding-muted font-semibold mb-2">Deixe uma mensagem para Kerolen &amp; Renato *</label>
+            <textarea id="guest-message" rows="3" required placeholder="Escreva seus votos de felicidade para os noivos..."
+              class="w-full px-4 py-3.5 rounded-xl bg-wedding-ivory border border-wedding-sand text-wedding-charcoal placeholder-wedding-muted/60 focus:outline-none focus:border-wedding-olive transition-colors"></textarea>
+          </div>
+
+          <!-- Erro de Validação -->
+          <div id="rsvp-error" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+            Por favor, preencha seu nome, telefone e uma mensagem carinhosa para os noivos.
+          </div>
+
+          <button type="submit" class="w-full py-4 px-6 rounded-full bg-wedding-olive text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-wedding-oliveDark transition-all shadow-md">
+            Enviar Confirmação para Kerolen &amp; Renato
+          </button>
+        </form>
+
+        <!-- Cartão de Confirmação Gerado -->
+        <div id="rsvp-success" class="hidden text-center py-4 space-y-6">
+          <div class="w-16 h-16 rounded-full bg-wedding-olive/15 text-wedding-olive flex items-center justify-center mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <span id="rsvp-code" class="inline-block px-3.5 py-1 rounded-full bg-wedding-cream border border-wedding-sand text-xs font-mono text-wedding-gold mb-2">
+              CONVITE #KR-2027
+            </span>
+            <h3 class="font-serif text-3xl text-wedding-charcoal">Confirmação Registrada!</h3>
+            <p id="rsvp-summary-text" class="text-sm text-wedding-muted mt-2 max-w-md mx-auto leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="copy-rsvp-btn" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-wedding-olive text-white text-xs uppercase tracking-[0.14em] font-semibold hover:bg-wedding-oliveDark transition-colors">
+              <span id="copy-rsvp-label">Copiar Resumo p/ WhatsApp</span>
+            </button>
+            <button id="reset-rsvp-btn" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-full border border-wedding-sand text-wedding-charcoal text-xs uppercase tracking-[0.14em] font-medium hover:bg-wedding-cream transition-colors">
+              Alterar / Nova Confirmação
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LISTA DE PRESENTES & LUA DE MEL ==================== -->
+  <section id="presentes" class="py-20 sm:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-wedding-gold font-semibold">Carinho em Forma de Presente</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-wedding-charcoal mt-2">Lista de Presentes &amp; Lua de Mel</h2>
+        <p class="text-sm sm:text-base text-wedding-muted mt-3">
+          O mais importante é ter você conosco. Caso deseje nos presentear, escolhemos cotas simbólicas para a nossa lua de mel e o nosso novo lar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Presente 1 -->
+        <div class="rounded-3xl bg-white border border-wedding-sand p-6 flex flex-col justify-between text-center hover:border-wedding-gold/60 transition-all shadow-sm">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-wedding-cream text-wedding-gold flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-wedding-charcoal">Café da Manhã na Serra</h3>
+            <p class="text-xs text-wedding-muted mt-2 leading-relaxed">Para começarmos os dias de recém-casados com muito carinho.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-wedding-sand/70">
+            <p class="font-serif text-2xl font-semibold text-wedding-olive mb-3">R$ 150,00</p>
+            <button type="button" onclick="openPixModal('Café da Manhã na Serra', 'R$ 150,00')"
+              class="w-full py-2.5 px-4 rounded-full bg-wedding-cream border border-wedding-gold/50 text-wedding-charcoal text-xs uppercase tracking-[0.14em] font-semibold hover:bg-wedding-olive hover:text-white hover:border-wedding-olive transition-colors">
+              Presentear via PIX
+            </button>
+          </div>
+        </div>
+
+        <!-- Presente 2 -->
+        <div class="rounded-3xl bg-white border border-wedding-sand p-6 flex flex-col justify-between text-center hover:border-wedding-gold/60 transition-all shadow-sm">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-wedding-cream text-wedding-olive flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-wedding-charcoal">Jantar à Luz de Velas</h3>
+            <p class="text-xs text-wedding-muted mt-2 leading-relaxed">Uma noite especial celebrando o início da nossa lua de mel.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-wedding-sand/70">
+            <p class="font-serif text-2xl font-semibold text-wedding-olive mb-3">R$ 280,00</p>
+            <button type="button" onclick="openPixModal('Jantar à Luz de Velas', 'R$ 280,00')"
+              class="w-full py-2.5 px-4 rounded-full bg-wedding-cream border border-wedding-gold/50 text-wedding-charcoal text-xs uppercase tracking-[0.14em] font-semibold hover:bg-wedding-olive hover:text-white hover:border-wedding-olive transition-colors">
+              Presentear via PIX
+            </button>
+          </div>
+        </div>
+
+        <!-- Presente 3 -->
+        <div class="rounded-3xl bg-white border border-wedding-sand p-6 flex flex-col justify-between text-center hover:border-wedding-gold/60 transition-all shadow-sm">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-wedding-cream text-wedding-gold flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-wedding-charcoal">Enxoval do Nosso Lar</h3>
+            <p class="text-xs text-wedding-muted mt-2 leading-relaxed">Para deixar nossa casa nova ainda mais acolhedora para receber vocês.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-wedding-sand/70">
+            <p class="font-serif text-2xl font-semibold text-wedding-olive mb-3">R$ 450,00</p>
+            <button type="button" onclick="openPixModal('Enxoval do Nosso Lar', 'R$ 450,00')"
+              class="w-full py-2.5 px-4 rounded-full bg-wedding-cream border border-wedding-gold/50 text-wedding-charcoal text-xs uppercase tracking-[0.14em] font-semibold hover:bg-wedding-olive hover:text-white hover:border-wedding-olive transition-colors">
+              Presentear via PIX
+            </button>
+          </div>
+        </div>
+
+        <!-- Presente 4 -->
+        <div class="rounded-3xl bg-white border border-wedding-sand p-6 flex flex-col justify-between text-center hover:border-wedding-gold/60 transition-all shadow-sm">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-wedding-olive/15 text-wedding-olive flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-wedding-charcoal">Cota Livre Lua de Mel</h3>
+            <p class="text-xs text-wedding-muted mt-2 leading-relaxed">Escolha qualquer valor do coração para abençoar nossa viagem.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-wedding-sand/70">
+            <p class="font-serif text-2xl font-semibold text-wedding-gold mb-3">Valor Livre</p>
+            <button type="button" onclick="openPixModal('Cota Livre Lua de Mel', 'Valor à sua escolha')"
+              class="w-full py-2.5 px-4 rounded-full bg-wedding-olive text-white text-xs uppercase tracking-[0.14em] font-semibold hover:bg-wedding-oliveDark transition-colors">
+              Presentear via PIX
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MURAL DE RECADOS DOS CONVIDADOS ==================== -->
+  <section id="recados" class="py-16 sm:py-24 bg-wedding-cream/60 border-t border-wedding-sand">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-wedding-gold font-semibold">Palavras de Carinho</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-wedding-charcoal mt-2">Mural dos Convidados</h2>
+        <p class="text-xs sm:text-sm text-wedding-muted mt-2">
+          Mensagens deixadas por quem faz parte da nossa história. Confirme sua presença acima para deixar a sua!
+        </p>
+      </div>
+
+      <div id="guestbook-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Mensagens iniciais + novas mensagens confirmadas via formulário -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="bg-wedding-ivory border-t border-wedding-sand py-14 text-center">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-5">
+      <div class="w-12 h-12 rounded-full border border-wedding-gold/50 bg-wedding-cream flex items-center justify-center font-serif italic text-lg text-wedding-olive mx-auto">
+        K&amp;R
+      </div>
+
+      <p class="font-serif italic text-2xl sm:text-3xl text-wedding-oliveDark max-w-xl mx-auto leading-snug">
+        “De todos os caminhos que andei, o melhor foi o que me trouxe até você.”
+      </p>
+
+      <p class="text-xs uppercase tracking-[0.24em] text-wedding-gold font-semibold">
+        Com amor, Kerolen &amp; Renato • 15.05.2027
+      </p>
+
+      <div class="pt-4">
+        <button id="open-github-guide-btn" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wedding-cream border border-wedding-sand text-[11px] uppercase tracking-[0.14em] text-wedding-muted hover:text-wedding-olive hover:border-wedding-olive transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>Como publicar este convite no GitHub Pages</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL PIX (PRESENTES) ==================== -->
+  <div id="pix-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-md rounded-3xl bg-wedding-ivory border border-wedding-sand p-7 text-center shadow-2xl">
+      <button id="close-pix-modal" aria-label="Fechar janela PIX" class="absolute top-4 right-4 p-2 rounded-full text-wedding-muted hover:bg-wedding-cream hover:text-wedding-charcoal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.22em] text-wedding-gold font-semibold">Presente para os Noivos</span>
+      <h3 id="pix-gift-title" class="font-serif text-2xl sm:text-3xl text-wedding-charcoal mt-1">Jantar à Luz de Velas</h3>
+      <p id="pix-gift-amount" class="font-serif text-xl text-wedding-olive font-semibold mt-1">R$ 280,00</p>
+
+      <!-- QR Code Vetorial Decorativo -->
+      <div class="my-5 p-4 rounded-2xl bg-white border border-wedding-sand inline-block">
+        <svg class="w-36 h-36 text-wedding-charcoal" viewBox="0 0 100 100" fill="currentColor">
+          <rect x="8" y="8" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="15" y="15" width="12" height="12"/>
+          <rect x="66" y="8" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="73" y="15" width="12" height="12"/>
+          <rect x="8" y="66" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="15" y="73" width="12" height="12"/>
+          <rect x="44" y="10" width="6" height="6"/><rect x="52" y="18" width="6" height="6"/>
+          <rect x="42" y="28" width="14" height="6"/><rect x="10" y="44" width="12" height="6"/>
+          <rect x="28" y="42" width="6" height="16"/><rect x="42" y="42" width="16" height="16" rx="3" fill="#4A5D4E"/>
+          <rect x="64" y="44" width="10" height="6"/><rect x="80" y="42" width="12" height="10"/>
+          <rect x="44" y="66" width="6" height="12"/><rect x="56" y="64" width="14" height="6"/>
+          <rect x="76" y="66" width="16" height="6"/><rect x="64" y="78" width="10" height="14"/>
+          <rect x="82" y="78" width="10" height="14"/>
+        </svg>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-wedding-cream border border-wedding-sand text-left space-y-1">
+        <p class="text-[10px] uppercase tracking-wider text-wedding-muted">Chave PIX (E-mail)</p>
+        <p id="pix-key-display" class="text-xs sm:text-sm font-mono text-wedding-charcoal break-all select-all">
+          kerolen.renato.casamento@pix.com.br
+        </p>
+      </div>
+
+      <button id="copy-pix-btn" type="button" class="mt-4 w-full py-3.5 px-5 rounded-full bg-wedding-olive text-white text-xs uppercase tracking-[0.16em] font-semibold hover:bg-wedding-oliveDark transition-colors">
+        <span id="copy-pix-label">Copiar Chave PIX</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL GUIA GITHUB PAGES ==================== -->
+  <div id="github-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-3xl bg-wedding-ivory border border-wedding-sand p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-wedding-sand">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-wedding-gold font-semibold">Hospedagem Gratuita</span>
+          <h3 class="font-serif text-2xl text-wedding-charcoal">Publicar Convite no GitHub Pages</h3>
+        </div>
+        <button id="close-github-modal" aria-label="Fechar guia" class="p-2 rounded-full text-wedding-muted hover:bg-wedding-cream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4 text-xs sm:text-sm text-wedding-muted leading-relaxed">
+        <p>Este convite está pronto em um único arquivo <code class="px-1.5 py-0.5 rounded bg-wedding-cream text-wedding-olive font-semibold">index.html</code>. Siga os passos para gerar o link do casamento:</p>
+        <ol class="list-decimal list-inside space-y-2.5 bg-white p-5 rounded-2xl border border-wedding-sand text-wedding-charcoal">
+          <li>No topo deste arquivo (bloco <code class="text-wedding-olive">WEDDING_CONFIG</code>), ajuste a data, endereço do espaço e a chave PIX real de Kerolen &amp; Renato.</li>
+          <li>Acesse <strong class="font-semibold">github.com</strong> e crie um novo repositório público (ex: <code class="text-wedding-gold">kerolen-e-renato</code>).</li>
+          <li>Clique em <em>Add file &gt; Upload files</em> e envie este arquivo salvo como <code class="text-wedding-olive font-semibold">index.html</code>.</li>
+          <li>Vá em <strong class="font-semibold">Settings &gt; Pages</strong>, escolha a branch <code class="text-wedding-olive">main</code> e clique em <strong class="font-semibold">Save</strong>.</li>
+          <li>Em 1 minuto seu convite estará online para enviar nos grupos de WhatsApp da família e amigos!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT DE FUNCIONALIDADES ==================== -->
+  <script>
+    // 1. Aplicar configurações globais definidas em WEDDING_CONFIG
+    document.getElementById('hero-date-text').textContent =
+      `${WEDDING_CONFIG.dayOfWeek}, ${WEDDING_CONFIG.dateDisplay} • ${WEDDING_CONFIG.ceremonyTime}`;
+    document.getElementById('hero-venue-text').textContent =
+      `${WEDDING_CONFIG.venueName} • Monte Verde, MG`;
+    document.getElementById('ceremony-venue-name').textContent = WEDDING_CONFIG.venueName;
+    document.getElementById('ceremony-venue-address').textContent = WEDDING_CONFIG.venueAddress;
+    document.getElementById('maps-link').href = WEDDING_CONFIG.googleMapsUrl;
+    document.getElementById('waze-link').href = WEDDING_CONFIG.wazeUrl;
+    document.getElementById('pix-key-display').textContent = WEDDING_CONFIG.pixKey;
+
+    // 2. Contador Regressivo em Tempo Real
+    const targetTimestamp = new Date(WEDDING_CONFIG.eventDateISO).getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTimestamp - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '000';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. Gerador Real de Arquivo .ICS (Salvar na Agenda)
+    document.getElementById('download-ics-btn').addEventListener('click', () => {
+      const formatICSDate = (isoStr) => new Date(isoStr).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Kerolen e Renato//Convite de Casamento//PT',
+        'BEGIN:VEVENT',
+        `DTSTART:${formatICSDate(WEDDING_CONFIG.eventDateISO)}`,
+        `DTEND:${formatICSDate(WEDDING_CONFIG.eventEndISO)}`,
+        `SUMMARY:Casamento de ${WEDDING_CONFIG.brideName} & ${WEDDING_CONFIG.groomName}`,
+        `DESCRIPTION:${WEDDING_CONFIG.slogan} - Cerimônia e Recepção no ${WEDDING_CONFIG.venueName}.`,
+        `LOCATION:${WEDDING_CONFIG.venueName} - ${WEDDING_CONFIG.venueAddress}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'casamento-kerolen-e-renato.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+
+    // 4. Mural de Recados (com persistência em localStorage)
+    const defaultMessages = [
+      {
+        name: 'Família Silva',
+        message: 'Que alegria ver a história de vocês chegar até o altar! Que Deus abençoe essa união com muito amor, paz e cumplicidade.'
+      },
+      {
+        name: 'Lucas & Beatriz',
+        message: 'De todos os caminhos mesmo, vocês nasceram um para o outro! Estaremos na primeira fila aplaudindo e celebrando com vocês.'
+      },
+      {
+        name: 'Tia Helena',
+        message: 'Kerolen e Renato, que o lar de vocês seja sempre refúgio de carinho, risadas e sonhos realizados. Amo vocês!'
+      }
+    ];
+
+    function getStoredMessages() {
+      try {
+        const saved = localStorage.getItem('kr_wedding_messages');
+        return saved ? JSON.parse(saved) : defaultMessages;
+      } catch (e) {
+        return defaultMessages;
+      }
+    }
+
+    function renderGuestbook() {
+      const grid = document.getElementById('guestbook-grid');
+      const messages = getStoredMessages();
+      grid.innerHTML = '';
+
+      messages.slice(0, 6).forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'rounded-3xl bg-white border border-wedding-sand p-6 shadow-sm flex flex-col justify-between';
+        card.innerHTML = `
+          <p class="font-serif italic text-lg text-wedding-charcoal leading-relaxed">“${escapeHtml(item.message)}”</p>
+          <div class="mt-4 pt-3 border-t border-wedding-sand/60 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-wedding-olive">${escapeHtml(item.name)}</span>
+            <span class="text-wedding-gold text-xs">♥</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    renderGuestbook();
+
+    // 5. Lógica do Formulário RSVP
+    const rsvpForm = document.getElementById('rsvp-form');
+    const companionsWrapper = document.getElementById('companions-wrapper');
+    let lastRsvpText = '';
+
+    document.querySelectorAll('input[name="attendance"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        if (e.target.value.startsWith('Infelizmente')) {
+          companionsWrapper.classList.add('opacity-40', 'pointer-events-none');
+        } else {
+          companionsWrapper.classList.remove('opacity-40', 'pointer-events-none');
+        }
+      });
+    });
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const phone = document.getElementById('guest-phone').value.trim();
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const adults = document.getElementById('guest-adults').value;
+      const children = document.getElementById('guest-children').value;
+      const diet = document.getElementById('guest-diet').value.trim();
+      const message = document.getElementById('guest-message').value.trim();
+
+      const errorBox = document.getElementById('rsvp-error');
+      if (!name || !phone || !message) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      errorBox.classList.add('hidden');
+
+      // Salvar mensagem no mural local
+      const messages = getStoredMessages();
+      messages.unshift({ name, message });
+      try {
+        localStorage.setItem('kr_wedding_messages', JSON.stringify(messages));
+      } catch (err) {}
+      renderGuestbook();
+
+      // Gerar código e resumo
+      const code = `#KR-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('rsvp-code').textContent = `CONFIRMAÇÃO ${code}`;
+      document.getElementById('rsvp-summary-text').innerHTML =
+        `Obrigado, <strong class="text-wedding-charcoal">${escapeHtml(name)}</strong>! Registramos sua resposta (<strong class="text-wedding-olive">${attendance}</strong>) e publicamos sua mensagem no mural dos noivos.`;
+
+      lastRsvpText =
+`Olá Kerolen & Renato! 💍✨
+Confirmação de Presença (${code}):
+• Nome: ${name}
+• Resposta: ${attendance}
+• Acompanhantes: ${attendance.startsWith('Sim') ? `${adults} adulto(s) e ${children} criança(s)` : '0'}
+• Restrição alimentar: ${diet || 'Nenhuma'}
+• Mensagem: "${message}"`;
+
+      rsvpForm.classList.add('hidden');
+      document.getElementById('rsvp-success').classList.remove('hidden');
+    });
+
+    // Função auxiliar de cópia compatível com iFrames e celulares
+    function copyTextFallback(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('copy-rsvp-btn').addEventListener('click', () => {
+      copyTextFallback(lastRsvpText, () => {
+        const lbl = document.getElementById('copy-rsvp-label');
+        lbl.textContent = 'Resumo Copiado!';
+        setTimeout(() => { lbl.textContent = 'Copiar Resumo p/ WhatsApp'; }, 2500);
+      });
+    });
+
+    document.getElementById('reset-rsvp-btn').addEventListener('click', () => {
+      rsvpForm.reset();
+      companionsWrapper.classList.remove('opacity-40', 'pointer-events-none');
+      document.getElementById('rsvp-success').classList.add('hidden');
+      rsvpForm.classList.remove('hidden');
+    });
+
+    // 6. Modais (PIX e Guia GitHub Pages)
+    window.openPixModal = function(title, amount) {
+      document.getElementById('pix-gift-title').textContent = title;
+      document.getElementById('pix-gift-amount').textContent = amount;
+      const modal = document.getElementById('pix-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    document.getElementById('copy-pix-btn').addEventListener('click', () => {
+      copyTextFallback(WEDDING_CONFIG.pixKey, () => {
+        const lbl = document.getElementById('copy-pix-label');
+        lbl.textContent = 'Chave PIX Copiada!';
+        setTimeout(() => { lbl.textContent = 'Copiar Chave PIX'; }, 2500);
+      });
+    });
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('close-pix-modal').addEventListener('click', () => closeModal('pix-modal'));
+    document.getElementById('pix-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'pix-modal') closeModal('pix-modal');
+    });
+
+    document.getElementById('open-github-guide-btn').addEventListener('click', () => {
+      const m = document.getElementById('github-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    document.getElementById('close-github-modal').addEventListener('click', () => closeModal('github-modal'));
+    document.getElementById('github-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'github-modal') closeModal('github-modal');
+    });
+
+    // 7. Menu Mobile & Animação de Scroll Reveal
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
